@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca de Juegos</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<main class="page-wrapper">
+    <header class="site-header">
+        <h1 class="site-header__title">Biblioteca de Juegos</h1>
+    </header>
+
+    <nav class="platform-filter" th:if="${plataformas != null}">
+        <a th:href="@{/}"
+           th:classappend="${plataformaSeleccionada == 'Todas'} ? ' active' : ''"
+           class="platform-filter__link">Todas</a>
+        <th:block th:each="plat : ${plataformas}">
+            <span class="platform-filter__sep">|</span>
+            <a th:href="@{/?plataforma={p}(p=${plat})}"
+               th:classappend="${plataformaSeleccionada == plat} ? ' active' : ''"
+               th:text="${plat}"
+               class="platform-filter__link">Plataforma</a>
+        </th:block>
+    </nav>
+
+    <section th:if="${plataformaSeleccionada != null && plataformaSeleccionada != 'Todas'}"
+             class="platform-title">
+        <h2 th:text="${plataformaSeleccionada}">Plataforma</h2>
+    </section>
+
+    <section th:if="${#lists.isEmpty(videojuegos)}" class="games-empty">
+        No hay juegos disponibles en este momento.
+    </section>
+
+    <section th:if="${!#lists.isEmpty(videojuegos)}" class="games-grid">
+        <a th:each="juego : ${videojuegos}"
+           th:href="@{'/videojuego/' + ${juego.id}}"
+           class="game-card"
+           th:style="|background-image: url('https://picsum.photos/seed/${juego.id}/400/300');|">
+            <div class="game-card__overlay">
+                <span class="game-card__title" th:text="${juego.nombre}">Nombre del juego</span>
+                <span class="game-card__platform" th:text="${juego.plataforma}">Plataforma</span>
+            </div>
+        </a>
+    </section>
+
+    <footer class="site-footer">
+        Realizado por Sergio Arjona
+    </footer>
+</main>
+</body>
+</html>

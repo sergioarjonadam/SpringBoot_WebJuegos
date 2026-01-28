@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${videojuego.nombre}">Detalle de videojuego</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<main class="page-wrapper page-wrapper--detail">
+    <header class="site-header">
+        <h1 class="site-header__title">Biblioteca de Juegos</h1>
+    </header>
+
+    <nav class="platform-filter" th:if="${plataformas != null}">
+        <a th:href="@{/}"
+           th:classappend="${plataformaSeleccionada == 'Todas'} ? ' active' : ''"
+           class="platform-filter__link">Todas</a>
+        <th:block th:each="plat : ${plataformas}">
+            <span class="platform-filter__sep">|</span>
+            <a th:href="@{/?plataforma={p}(p=${plat})}"
+               th:classappend="${plataformaSeleccionada == plat} ? ' active' : ''"
+               th:text="${plat}"
+               class="platform-filter__link">Plataforma</a>
+        </th:block>
+    </nav>
+
+    <section class="detail-layout">
+        <div class="detail-layout__image-wrapper">
+            <img class="detail-layout__image"
+                 th:src="|https://picsum.photos/seed/${videojuego.id}/600/600|"
+                 alt="Imagen del juego" />
+        </div>
+        <div class="detail-layout__info">
+            <h2 class="detail-layout__name" th:text="${videojuego.nombre}">Nombre del juego</h2>
+            <p class="detail-layout__meta">
+                <span th:text="${videojuego.plataforma}">Plataforma</span>
+            </p>
+            <p class="detail-layout__meta">
+                Año: <span th:text="${videojuego.anioLanzamiento}">2024</span>
+            </p>
+            <p class="detail-layout__meta" th:if="${videojuego.desarrollador != null}">
+                Desarrollador: <span th:text="${videojuego.desarrollador}">Desarrollador</span>
+            </p>
+        </div>
+    </section>
+
+    <section class="detail-description">
+        <h3 class="detail-description__title">Descripción</h3>
+        <p class="detail-description__text">
+            Descripción larga del videojuego. En esta sección se mostrará la sinopsis o información
+            extendida cuando esté disponible en la base de datos. Por ahora se muestra este texto
+            de ejemplo para respetar el diseño del wireframe.
+        </p>
+    </section>
+
+    <div class="detail-actions">
+        <a th:href="@{/}" class="btn-volver">Volver</a>
+    </div>
+
+    <footer class="site-footer">
+        Realizado por Sergio Arjona
+    </footer>
+</main>
+</body>
+</html>
